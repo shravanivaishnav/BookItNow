@@ -1,1 +1,18 @@
 @import "tailwindcss";
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+
+@theme {
+  --color-backg: #f9b9f4;
+  --color-tahiti: #801AB1;
+  --color-bermuda: #f67dcf;
+  
+  --font-amatic: "Amatic SC", cursive;
+  --font-fascinate: "Fascinate", system-ui;
+  
+
+}

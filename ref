@@ -1,0 +1,63 @@
+import React from 'react'
+import { useState, useEffect } from 'react'
+import axios from 'axios'
+import Cards from '../components/ui/cards'
+
+const Home = () => {
+  const [data, setData] = useState([])
+  const [error, setError] = useState(null)
+
+ const getData = async () => {
+    try {
+      const response = await axios.get(
+        `${import.meta.env.VITE_IMDB_SEARCH_URL}?query=avengers`
+      )
+      setData(response.data.titles || [])
+    } catch (err) {
+      console.error('Failed to load movie data', err)
+      setError('Unable to load movies. Please try again later.')
+    }
+ }
+
+ useEffect(() => {
+  getData();
+ }, []);
+
+
+
+
+
+
+
+
+  return (
+    <div className="relative min-h-screen w-full overflow-hidden bg-black mt-24 pt-8">
+      <img
+        src="https://i.pinimg.com/736x/c8/85/d7/c885d78b3ffc4cdc9ef45f4058897398.jpg"
+        alt="Home background"
+        className="absolute inset-0 z-0 h-full w-full scale-110 object-cover opacity-15"
+      />
+      <div className="absolute inset-0 bg-black opacity-5" />
+      <div className="relative z-10 px-4 pt-20">
+        {error ? (
+          <div className="text-center text-white">{error}</div>
+        ) : data.length > 0 ? (
+          <div className="flex flex-wrap justify-center gap-6">
+            {data.map((item) => (
+              <Cards
+                key={item.id}
+                title={item.primaryTitle}
+                image={item.primaryImage?.url}
+                year={item.startYear}
+              />
+            ))}
+          </div>
+        ) : (
+          <div className="text-center text-white">Loading movies...</div>
+        )}
+      </div>
+    </div>
+  )
+}
+
+export default Home
